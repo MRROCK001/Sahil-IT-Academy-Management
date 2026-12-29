@@ -1,128 +1,258 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    background:#f4f7fc;
-    padding:40px;
+body {
+    background: #edf1f6;
+    font-family: 'Poppins', sans-serif;
+    padding: 25px;
 }
 
-.container{
-    max-width:1100px;
-    margin:auto;
-    background:#fff;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 5px 15px rgba(0,0,0,.1);
+.page {
+    max-width: 1200px;
+    margin: auto;
 }
 
-h1{
-    text-align:center;
-    color:#0b1f4d;
-    margin-bottom:30px;
+/* Toolbar */
+
+.toolbar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
 }
 
-h2{
-    margin:20px 0;
-    color:#0b1f4d;
+.toolbar h2 {
+    color: #0b1f4d;
+    margin-bottom: 15px;
 }
 
-form{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-input{
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
+.controls select,
+.controls input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
 }
 
-form button{
-    grid-column:1/3;
-    padding:12px;
-    background:#0b1f4d;
-    color:#fff;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
-    transition:.3s;
+button {
+    background: #0b1f4d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
 }
 
-form button:hover{
-    background:#13357e;
+button:hover {
+    background: #163b83;
 }
 
-hr{
-    margin:30px 0;
+/* A4 Landscape Certificate */
+
+.certificate {
+    display: none;
+    width: 297mm;
+    height: 210mm;
+    max-width: none;
+    margin: 0 auto;
+    padding: 5mm;
+    background: #fffdf7;
+    border: 5px solid #b8860b;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    color: #0b1f4d;
+    overflow: hidden;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
+.inner-border {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #d5a021;
+    outline: 1px dashed #d5a021;
+    outline-offset: -6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10mm 14mm 8mm;
 }
 
-table th{
-    background:#0b1f4d;
-    color:#fff;
-    padding:12px;
+/* Logo */
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #c99500;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
-table td{
-    text-align:center;
-    padding:12px;
-    border-bottom:1px solid #ddd;
+/* Academy */
+
+.academy-name {
+    font-family: 'Cinzel', serif;
+    font-size: 39px;
+    letter-spacing: 3px;
+    color: #0b1f4d;
+    line-height: 1.2;
 }
 
-table tr:hover{
-    background:#f7f7f7;
+.academy-tag {
+    font-size: 14px;
+    color: #c58b00;
+    margin-top: 8px;
 }
 
-td button{
-    background:#dc3545;
-    color:#fff;
-    border:none;
-    padding:8px 12px;
-    border-radius:6px;
-    cursor:pointer;
+/* Certificate Heading */
+
+.certificate-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-top: 22px;
+    margin-bottom: 18px;
+    line-height: 1.3;
 }
 
-td button:hover{
-    background:#b52a37;
+.certificate-text {
+    font-size: 15px;
+    color: #444;
+    margin: 8px 0;
 }
 
-.container > button{
-    background:#0b1f4d;
-    color:#fff;
-    border:none;
-    padding:12px 20px;
-    border-radius:8px;
-    cursor:pointer;
+/* Student Name */
+
+#studentName {
+    font-family: 'Cinzel', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #0b1f4d;
+    margin: 12px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c99500;
+    min-width: 45%;
+    max-width: 95%;
+    overflow-wrap: break-word;
+    line-height: 1.25;
 }
 
-.container > button:hover{
-    background:#13357e;
+/* Course Name */
+
+#courseName {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #c99500;
+    margin: 10px 0 16px;
+    max-width: 90%;
+    overflow-wrap: break-word;
+    line-height: 1.35;
 }
 
-@media(max-width:768px){
+/* Certificate Details */
 
-form{
-    grid-template-columns:1fr;
+.info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 14px;
 }
 
-form button{
-    grid-column:auto;
+.info > div {
+    min-width: 0;
+    text-align: center;
 }
 
-table{
-    display:block;
-    overflow-x:auto;
+.info strong {
+    display: block;
+    font-size: 13px;
+    color: #0b1f4d;
+    margin-bottom: 6px;
 }
 
+.info p {
+    font-size: 13px;
+    color: #333;
+    overflow-wrap: break-word;
+}
+
+/* Director Signature */
+
+.signature {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-right: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0b1f4d;
+    line-height: 1.8;
+}
+
+/* Download Button */
+
+.actions {
+    text-align: center;
+    margin: 25px 0;
+}
+
+#downloadPdfBtn {
+    padding: 13px 28px;
+    font-size: 15px;
+}
+
+/* Responsive Preview */
+
+@media (max-width: 1150px) {
+    .page {
+        overflow-x: auto;
+    }
+}
+
+/* Print Settings */
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .toolbar,
+    .actions {
+        display: none !important;
+    }
+
+    .page {
+        margin: 0;
+        max-width: none;
+    }
+
+    .certificate {
+        display: block !important;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 }

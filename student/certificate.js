@@ -1,21 +1,85 @@
-const student = JSON.parse(localStorage.getItem("student"));
+import { db } from "../firebase/firebase.js";
 
-if (!student) {
-    window.location.href = "login.html";
-}
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const student = JSON.parse(
+    localStorage.getItem("student")
+);
 
 const downloadBtn = document.getElementById("downloadBtn");
 
-downloadBtn.addEventListener("click", () => {
+if (!student || !student.firestoreId) {
 
-    if (student.certificate) {
+    window.location.href = "login.html";
 
-        window.open(student.certificate, "_blank");
+} else {
 
-    } else {
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = "Checking Certificate...";
 
-        alert("Certificate not available.");
+    async function loadCertificate() {
+
+        try {
+
+            const studentRef = doc(
+                db,
+                "students",
+                student.firestoreId
+            );
+
+            const studentSnapshot = await getDoc(studentRef);
+
+            if (!studentSnapshot.exists()) {
+
+                downloadBtn.textContent =
+                    "Student Not Found";
+
+                return;
+
+            }
+
+            const studentData = studentSnapshot.data();
+
+            if (studentData.certificate) {
+
+                downloadBtn.disabled = false;
+
+                downloadBtn.textContent =
+                    "Download Certificate";
+
+                downloadBtn.addEventListener("click", () => {
+
+                    window.open(
+                        studentData.certificate,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+
+                });
+
+            } else {
+
+                downloadBtn.disabled = true;
+
+                downloadBtn.textContent =
+                    "Certificate Not Available";
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            downloadBtn.textContent =
+                "Unable to Load Certificate";
+
+        }
 
     }
 
-});
+    loadCertificate();
+
+}

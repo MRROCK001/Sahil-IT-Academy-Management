@@ -1,607 +1,299 @@
-/*====================================
- RESET
-====================================*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background: #eef2f7;
-    padding: 30px;
+    background: #edf1f6;
+    font-family: 'Poppins', sans-serif;
+    padding: 25px;
 }
 
 .page {
-    width: 100%;
-    max-width: 1500px;
+    max-width: 1200px;
     margin: auto;
 }
 
-/*====================================
- TOOLBAR
-====================================*/
+/* Toolbar */
 
 .toolbar {
-
     background: #fff;
-
     padding: 20px;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
-
-    margin-bottom: 30px;
-
+    border-radius: 10px;
+    margin-bottom: 25px;
 }
 
 .toolbar h2 {
-
     color: #0b1f4d;
-
-    margin-bottom: 20px;
-
-    font-size: 28px;
-
+    margin-bottom: 15px;
 }
 
 .controls {
-
     display: flex;
-
-    gap: 15px;
-
     flex-wrap: wrap;
-
+    gap: 12px;
 }
 
 .controls select,
 .controls input {
-
-    flex: 1;
-
-    min-width: 220px;
-
     padding: 12px;
-
-    border: 1px solid #d6d6d6;
-
-    border-radius: 8px;
-
-    outline: none;
-
-    font-size: 15px;
-
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
 }
 
-.controls select:focus,
-.controls input:focus {
-
-    border-color: #0b1f4d;
-
-}
-
-.controls button {
-
-    padding: 12px 30px;
-
+button {
     background: #0b1f4d;
-
     color: #fff;
-
     border: none;
-
-    border-radius: 8px;
-
+    padding: 12px 22px;
+    border-radius: 6px;
     cursor: pointer;
-
-    transition: .3s;
-
+    font-family: 'Poppins', sans-serif;
 }
 
-.controls button:hover {
-
-    background: #153d94;
-
+button:hover {
+    background: #163b83;
 }
 
-/*====================================
- CERTIFICATE
-====================================*/
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* A4 Landscape Certificate */
 
 .certificate {
-
     display: none;
-
-    width: 1123px;
-
-    height: 794px;
-
-    margin: auto;
-
-    background: linear-gradient(135deg, #fffdf7, #fffaf0);
-
-    border: 8px solid #b8860b;
-
-    padding: 18px;
-
     position: relative;
-
-    box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
-
+    width: 297mm;
+    height: 210mm;
+    margin: 0 auto;
+    padding: 5mm;
+    background: #fffdf7;
+    border: 5px solid #b8860b;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    color: #0b1f4d;
+    overflow: hidden;
 }
+
+/* Inner Border */
 
 .inner-border {
-
-    width: 100%;
-
-    height: 100%;
-
-    border: 2px solid #d4af37;
-
-    padding: 40px;
-
     position: relative;
-
+    width: 100%;
+    height: 100%;
+    border: 1px solid #d5a021;
+    outline: 1px dashed #d5a021;
+    outline-offset: -6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8mm 12mm 7mm;
 }
 
-.certificate::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 10px;
-
-    border: 1px dashed rgba(184, 134, 11, .35);
-
-    pointer-events: none;
-
-}
-
-.certificate::after {
-
-    content: "SAHIL IT ACADEMY";
-
-    position: absolute;
-
-    top: 50%;
-
-    left: 50%;
-
-    transform: translate(-50%, -50%) rotate(-28deg);
-
-    font-size: 80px;
-
-    font-weight: 700;
-
-    color: rgba(11, 31, 77, .04);
-
-    white-space: nowrap;
-
-    pointer-events: none;
-
-}
-
-/*====================================
- LOGO
-====================================*/
+/* Logo */
 
 .logo {
-
-    width: 90px;
-
-    height: 90px;
-
-    margin: 0 auto;
-
-    border: 3px solid #c49b1b;
-
+    width: 65px;
+    height: 65px;
+    border: 2px solid #c99500;
     border-radius: 50%;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
-    background: #fff;
-
-    font-size: 42px;
-
-    color: #0b1f4d;
-
-    box-shadow: 0 5px 12px rgba(0, 0, 0, .08);
-
+    font-size: 30px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
-/*====================================
- ACADEMY NAME
-====================================*/
+/* Academy Name */
 
 .academy-name {
-
-    text-align: center;
-
     font-family: 'Cinzel', serif;
-
-    color: #0b1f4d;
-
-    font-size: 52px;
-
+    font-size: 39px;
     letter-spacing: 3px;
-
-    margin-top: 18px;
-
+    color: #0b1f4d;
+    line-height: 1.2;
 }
 
 .academy-tag {
-
-    text-align: center;
-
-    color: #b8860b;
-
-    font-size: 18px;
-
+    font-size: 14px;
+    color: #c58b00;
     margin-top: 8px;
-
-    margin-bottom: 40px;
-
 }
 
-/*====================================
- CERTIFICATE TITLE
-====================================*/
+/* Certificate Title */
 
 .certificate-title {
-
-    text-align: center;
-
     font-family: 'Cinzel', serif;
-
-    font-size: 38px;
-
-    color: #0b1f4d;
-
-    letter-spacing: 5px;
-
-    margin-bottom: 25px;
-
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+    margin-bottom: 18px;
+    line-height: 1.3;
 }
 
 .certificate-title::after {
-
     content: "";
-
     display: block;
-
-    width: 220px;
-
-    height: 2px;
-
-    background: #d4af37;
-
-    margin: 18px auto 0;
-
+    width: 180px;
+    height: 1px;
+    background: #c99500;
+    margin: 12px auto 0;
 }
 
-/*====================================
- CONTENT
-====================================*/
+/* Certificate Text */
 
 .certificate-text {
-
-    text-align: center;
-
-    color: #555;
-
-    font-size: 20px;
-
-    margin-top: 18px;
-
-    line-height: 1.8;
-
+    font-size: 15px;
+    color: #444;
+    margin: 8px 0;
+    line-height: 1.4;
 }
 
-/*====================================
- STUDENT NAME
-====================================*/
+/* Student Name */
 
 #studentName {
-
-    text-align: center;
-
+    position: static;
     font-family: 'Cinzel', serif;
-
-    font-size: 52px;
-
+    font-size: 36px;
+    font-weight: 700;
     color: #0b1f4d;
-
-    margin: 28px auto;
-
-    display: block;
-
-    border-bottom: 2px solid #d4af37;
-
-    width: max-content;
-
-    padding: 0 60px 12px;
-
+    margin: 12px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c99500;
+    min-width: 45%;
+    max-width: 95%;
+    overflow-wrap: break-word;
+    line-height: 1.25;
 }
 
-/*====================================
- COURSE
-====================================*/
+/* Course Name */
 
 #courseName {
-
-    text-align: center;
-
-    color: #b8860b;
-
-    font-size: 32px;
-
+    position: static;
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
     font-weight: 600;
-
-    margin-top: 20px;
-
-}
-
-/*====================================
- INFORMATION
-====================================*/
-
-.info{
-
-    position:absolute;
-
-    left:45px;
-
-    right:45px;
-
-    bottom:60px;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    gap:25px;
-
-}
-
-.info div {
-
-    flex: 1;
-
+    color: #c99500;
     text-align: center;
+    margin: 12px 0 20px;
+    max-width: 90%;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+}
 
+/* Student ID, Certificate Number, Date */
+
+.info {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 15px;
+    margin-top: auto;
+    padding-bottom: 27mm;
+}
+
+.info > div {
+    min-width: 0;
+    text-align: center;
 }
 
 .info strong {
-
     display: block;
-
+    font-size: 13px;
     color: #0b1f4d;
-
-    font-size: 17px;
-
     margin-bottom: 8px;
-
 }
 
 .info p {
-
-    color: #555;
-
-    font-size: 16px;
-
-    font-weight: 500;
-
+    margin: 0;
+    font-size: 13px;
+    color: #333;
+    overflow-wrap: break-word;
 }
 
-/*====================================
- SIGNATURE
-====================================*/
+/* Director Signature */
 
 .signature {
-
     position: absolute;
-
-    right: 60px;
-
-    bottom: 35px;
-
-}
-
-.signature div {
-
-    width: 220px;
-
+    bottom: 8mm;
+    right: 12mm;
+    width: auto;
+    margin: 0;
+    padding: 0;
     text-align: center;
-
-    color: #0b1f4d;
-
+    font-size: 13px;
     font-weight: 600;
-
-    line-height: 2;
-
+    color: #0b1f4d;
+    line-height: 1.8;
 }
 
-/*====================================
- DOWNLOAD BUTTON
-====================================*/
+/* Download Button */
 
 .actions {
-
-    margin-top: 25px;
-
     text-align: center;
-
+    margin: 25px 0;
 }
 
-.actions button {
-
-    background: #0b1f4d;
-
-    color: #fff;
-
-    border: none;
-
-    border-radius: 8px;
-
-    padding: 14px 35px;
-
-    font-size: 16px;
-
-    cursor: pointer;
-
-    transition: .3s;
-
+#downloadPdfBtn {
+    padding: 13px 28px;
+    font-size: 15px;
 }
 
-.actions button:hover {
+/* Mobile Preview */
 
-    background: #153d94;
-
+@media (max-width: 1150px) {
+    .page {
+        overflow-x: auto;
+    }
 }
 
-/*====================================
- PRINT
-====================================*/
+/* Print Settings */
 
 @page {
-
     size: A4 landscape;
-
     margin: 0;
-
 }
 
 @media print {
-
-    html,
     body {
-
-        width: 297mm;
-
-        height: 210mm;
-
-        margin: 0;
-
-        padding: 0;
-
         background: #fff;
-
+        padding: 0;
     }
 
     .toolbar,
     .actions {
-
         display: none !important;
-
     }
 
     .page {
-
         margin: 0;
-
-        padding: 0;
-
+        max-width: none;
     }
 
     .certificate {
-
         display: block !important;
-
-        width: 297mm;
-
-        height: 210mm;
-
-        margin: 0;
-
-        border: 8px solid #b8860b;
-
         box-shadow: none;
-
-        page-break-after: avoid;
-
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
-
+}
+.director-sign {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
 }
 
-/*====================================
- RESPONSIVE
-====================================*/
-
-@media(max-width:1200px) {
-
-    .certificate {
-
-        width: 100%;
-
-        height: auto;
-
-    }
-
-}
-
-@media(max-width:768px) {
-
-    .controls {
-
-        flex-direction: column;
-
-    }
-
-    .academy-name {
-
-        font-size: 36px;
-
-    }
-
-    .certificate-title {
-
-        font-size: 28px;
-
-    }
-
-    #studentName {
-
-        font-size: 34px;
-
-        width: 100%;
-
-        padding-bottom: 10px;
-
-    }
-
-    #courseName {
-
-        font-size: 24px;
-
-    }
-
-    .info {
-
-        position: static;
-
-        margin-top: 40px;
-
-        flex-direction: column;
-
-    }
-
-    .signature {
-
-        position: static;
-
-        margin-top: 40px;
-
-        text-align: center;
-
-    }
-
+.sign-line {
+    display: block;
+    width: 140px;
+    border-top: 1px solid #0b1f4d;
 }

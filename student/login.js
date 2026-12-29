@@ -15,15 +15,19 @@ loginForm.addEventListener("submit", async (e) => {
     const studentId = document.getElementById("studentId").value.trim();
     const password = document.getElementById("password").value.trim();
 
+    message.innerText = "";
+
     try {
 
-        const querySnapshot = await getDocs(collection(db, "students"));
+        const querySnapshot = await getDocs(
+            collection(db, "students")
+        );
 
         let studentFound = false;
 
-        querySnapshot.forEach((doc) => {
+        querySnapshot.forEach((studentDoc) => {
 
-            const student = doc.data();
+            const student = studentDoc.data();
 
             if (
                 student.studentId === studentId &&
@@ -34,21 +38,30 @@ loginForm.addEventListener("submit", async (e) => {
 
                 localStorage.setItem(
                     "student",
-                    JSON.stringify(student)
+                    JSON.stringify({
+                        ...student,
+                        firestoreId: studentDoc.id
+                    })
                 );
 
-                window.location.href = "dashboard.html";
             }
 
         });
 
-        if (!studentFound) {
-            message.innerText = "Invalid Student ID or Password";
+        if (studentFound) {
+
+            window.location.href = "dashboard.html";
+
+        } else {
+
+            message.innerText =
+                "Invalid Student ID or Password";
+
         }
 
     } catch (error) {
 
-        console.log(error);
+        console.error("Login Error:", error);
 
         message.innerText = "Something went wrong.";
 

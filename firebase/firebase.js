@@ -4,6 +4,8 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-aut
 
 import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+import { getStorage } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyCSleyKLOGuVTO8mkLFcE5PI5ydqARdKD0",
   authDomain: "sahil-it-academy-online.firebaseapp.com",
@@ -15,8 +17,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
+// Firebase Authentication
 export const auth = getAuth(app);
 
+// Firebase Firestore
 export const db = getFirestore(app);
-import { getStorage } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+
+// Firebase Storage
 export const storage = getStorage(app);
